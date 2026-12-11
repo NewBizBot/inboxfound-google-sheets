@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.clasp.json
+.clasprc.json
+.env
+.env.*
+*.log
+.DS_Store

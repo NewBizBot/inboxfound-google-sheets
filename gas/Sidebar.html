@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>InboxFound</title>
+  <style>
+    :root {
+      --bg: #f6f5f3;
+      --surface: #ffffff;
+      --surface-muted: #fafaf9;
+      --ink: #141312;
+      --ink-secondary: #57534e;
+      --ink-muted: #78716c;
+      --border: #e7e5e4;
+      --border-strong: #d6d3d1;
+      --accent: #f35c22;
+      --accent-hover: #dc4a12;
+      --accent-soft: #fff4ef;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --green-border: #bbf7d0;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 12.5px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .topbar {
+      background: var(--ink);
+      color: #fafaf9;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #2c2a27;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 10.5px;
+      color: #a8a29e;
+      display: block;
+      margin-top: -1px;
+    }
+
+    .topbar-link {
+      font-size: 11px;
+      color: #e7e5e4;
+      border: 1px solid #3c3834;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: #1f1d1b;
+    }
+    .topbar-link:hover {
+      background: #2c2a27;
+      text-decoration: none;
+    }
+
+    .container {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 12px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+    }
+
+    .balance-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .balance-amount {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .balance-meta {
+      margin-top: 6px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .mini-stat {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+    }
+
+    .mini-stat-label {
+      font-size: 10px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .mini-stat-val {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 1px;
+    }
+
+    .mini-stat-sub {
+      font-size: 10px;
+      color: var(--ink-muted);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+    }
+
+    .pill-green {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    .pill-orange {
+      background: var(--accent-soft);
+      border-color: #fed7aa;
+      color: var(--accent);
+    }
+
+    .btn-link {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-link:hover {
+      text-decoration: underline;
+    }
+    .btn-link:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    .field {
+      margin-bottom: 9px;
+    }
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 7px 9px;
+      font-size: 12px;
+      color: var(--ink);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(243, 92, 34, 0.14);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 120ms ease, border-color 120ms ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-muted);
+    }
+
+    .btn-danger {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: var(--red-border);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: #fee2e2;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #eceae6;
+      padding: 3px;
+      border-radius: var(--radius);
+      gap: 3px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-bottom: 9px;
+    }
+
+    .seg-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--ink);
+      color: #fafaf9;
+      border-color: var(--ink);
+    }
+
+    .sheet-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--ink-secondary);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin-bottom: 9px;
+    }
+
+    .sheet-name {
+      font-weight: 600;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 155px;
+    }
+
+    .rescue-box {
+      border: 1px solid #fed7aa;
+      background: var(--accent-soft);
+      border-radius: 7px;
+      padding: 9px 10px;
+      margin-bottom: 9px;
+    }
+
+    .rescue-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rescue-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .rescue-desc {
+      font-size: 11px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 34px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #d6d3d1;
+      transition: 150ms;
+      border-radius: 999px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 15px;
+      width: 15px;
+      left: 2px;
+      bottom: 2px;
+      background-color: white;
+      transition: 150ms;
+      border-radius: 50%;
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--accent);
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translateX(15px);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      margin: 8px 0 10px;
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      margin: 0;
+      accent-color: var(--accent);
+    }
+
+    .helper-note {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      margin-top: 7px;
+    }
+
+    .alert {
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      border: 1px solid transparent;
+    }
+
+    .alert-error {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+
+    .alert-success {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    .alert-warn {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e7e5e4;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 220ms ease;
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .savings-banner {
+      margin-top: 8px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+      border-radius: 6px;
+      padding: 7px 9px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .formula-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 7px;
+      color: var(--ink);
+      margin-top: 5px;
+      word-break: break-all;
+    }
+
+    details summary {
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      list-style: none;
+    }
+
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg width="24" height="24" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="0" y="0" width="32" height="32" rx="4" fill="#141312" />
+        <rect x="0.5" y="0.5" width="31" height="31" rx="3.5" fill="none" stroke="#3c3834" stroke-width="1" />
+        <rect x="6" y="14" width="4" height="4" fill="#fafaf9" />
+        <rect x="22" y="14" width="4" height="4" fill="#fafaf9" />
+        <rect x="6" y="18" width="4" height="4" fill="#fafaf9" />
+        <rect x="22" y="18" width="4" height="4" fill="#fafaf9" />
+        <rect x="6" y="22" width="20" height="4" fill="#fafaf9" />
+        <rect x="14" y="6" width="4" height="4" fill="#f35c22" />
+        <rect x="14" y="12" width="4" height="4" fill="#f35c22" opacity="0.5" />
+      </svg>
+      <div>
+        <span class="brand-title">InboxFound</span>
+        <span class="brand-sub">Pay only on verified hits</span>
+      </div>
+    </div>
+    <a class="topbar-link" href="https://inboxfound.com/app" target="_blank" rel="noopener">Dashboard</a>
+  </header>
+
+  <main class="container">
+    <div id="globalAlert" class="alert hidden" role="alert"></div>
+
+    <!-- Account & API Key Card -->
+    <section class="card" aria-label="Account and API key">
+      <div class="card-header">
+        <span class="card-title">Account Balance</span>
+        <div>
+          <button id="refreshBalanceBtn" class="btn-link hidden" type="button">Refresh</button>
+          <span id="balanceDivider" class="hidden" style="color:#d6d3d1;margin:0 4px;">|</span>
+          <button id="toggleKeyBtn" class="btn-link" type="button">API Key</button>
+        </div>
+      </div>
+
+      <!-- Live Balance View -->
+      <div id="balanceView" class="hidden">
+        <div class="balance-row">
+          <span id="balanceAmount" class="balance-amount">$0.00</span>
+          <span id="keyMaskLabel" class="pill">ak_••••</span>
+        </div>
+        <div class="balance-meta">
+          <div class="mini-stat">
+            <div class="mini-stat-label">Est. Finds</div>
+            <div id="estFinds" class="mini-stat-val">0</div>
+            <div id="findRateSub" class="mini-stat-sub">$0 on miss</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Est. Verifies</div>
+            <div id="estVerifies" class="mini-stat-val">0</div>
+            <div id="verifyRateSub" class="mini-stat-sub">$0 catch-all</div>
+          </div>
+        </div>
+        <div id="scopePills" class="pill-row"></div>
+      </div>
+
+      <!-- API Key Form -->
+      <div id="apiKeyForm">
+        <div class="field">
+          <label class="field-label" for="apiKeyInput">InboxFound API Key</label>
+          <input id="apiKeyInput" type="password" placeholder="ak_..." autocomplete="off" />
+        </div>
+        <div class="btn-row">
+          <button id="saveKeyBtn" class="btn btn-primary" type="button">Verify &amp; Save Key</button>
+          <button id="clearKeyBtn" class="btn btn-secondary hidden" type="button">Clear</button>
+        </div>
+        <p class="helper-note">
+          Stored privately in your Google User Properties. Need a key?
+          <a href="https://inboxfound.com/app" target="_blank" rel="noopener">Create one at inboxfound.com/app</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Mode Tabs -->
+    <div class="tabs" role="tablist">
+      <button id="tabFindBtn" class="tab-btn active" type="button" role="tab" aria-selected="true">
+        Find Emails
+      </button>
+      <button id="tabVerifyBtn" class="tab-btn" type="button" role="tab" aria-selected="false">
+        Verify &amp; Rescue
+      </button>
+    </div>
+
+    <!-- Bulk Runner Card -->
+    <section class="card">
+      <div class="sheet-bar">
+        <div>
+          <span id="activeSheetName" class="sheet-name">Loading sheet...</span>
+          <span id="activeSheetRows" style="margin-left:4px;color:#78716c;"></span>
+        </div>
+        <button id="refreshHeadersBtn" class="btn-link" type="button">Refresh cols</button>
+      </div>
+
+      <!-- Find Tab Panel -->
+      <div id="findPanel">
+        <div class="segmented" role="group" aria-label="Name column format">
+          <button id="nameModeFullBtn" class="seg-btn active" type="button">Full Name</button>
+          <button id="nameModeSplitBtn" class="seg-btn" type="button">First + Last</button>
+        </div>
+
+        <div id="fullNameField" class="field">
+          <label class="field-label" for="findNameCol">Full Name Column</label>
+          <select id="findNameCol"></select>
+        </div>
+
+        <div id="splitNameFields" class="hidden">
+          <div class="field">
+            <label class="field-label" for="findFirstCol">First Name Column</label>
+            <select id="findFirstCol"></select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="findLastCol">Last Name Column</label>
+            <select id="findLastCol"></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="findDomainCol">Company Domain / Website Column</label>
+          <select id="findDomainCol"></select>
+        </div>
+
+        <label class="checkbox-row">
+          <input id="findSkipExisting" type="checkbox" checked />
+          <span>Skip rows already enriched ($0.00)</span>
+        </label>
+
+        <div class="btn-row">
+          <button id="runFindBtn" class="btn btn-primary" type="button">Run Bulk Find</button>
+          <button id="stopFindBtn" class="btn btn-danger hidden" type="button">Stop</button>
+        </div>
+
+        <p class="helper-note">
+          Accepts domains or URLs (e.g. <code>https://www.acme.io/about</code>). Not-found, unknown, and duplicate rows cost $0.00.
+        </p>
+      </div>
+
+      <!-- Verify Tab Panel -->
+      <div id="verifyPanel" class="hidden">
+        <div class="field">
+          <label class="field-label" for="verifyEmailCol">Email Column</label>
+          <select id="verifyEmailCol"></select>
+        </div>
+
+        <div class="rescue-box">
+          <div class="rescue-header">
+            <span class="rescue-title">Catch-All Rescue Mode</span>
+            <label class="switch" aria-label="Toggle Catch-All Rescue Mode">
+              <input id="rescueToggle" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="rescue-desc">
+            Read an upstream verifier status column and verify only <strong>catch-all, risky, or unknown</strong> rows. Already-decided <strong>valid / invalid</strong> rows are skipped at <strong>$0.00</strong>.
+          </div>
+          <div id="upstreamStatusField" class="field hidden" style="margin-top:8px;">
+            <label class="field-label" for="verifyStatusCol">Upstream Status Column</label>
+            <select id="verifyStatusCol"></select>
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input id="verifySkipExisting" type="checkbox" checked />
+          <span>Skip rows already verified ($0.00)</span>
+        </label>
+
+        <div class="btn-row">
+          <button id="runVerifyBtn" class="btn btn-primary" type="button">Run Bulk Verify</button>
+          <button id="stopVerifyBtn" class="btn btn-danger hidden" type="button">Stop</button>
+        </div>
+
+        <p class="helper-note">
+          Unresolved catch-all and unknown verdicts are released at $0.00. Pay only for definite valid or invalid verdicts.
+        </p>
+      </div>
+    </section>
+
+    <!-- Progress & $0 Savings Card -->
+    <section id="progressCard" class="card hidden" aria-live="polite">
+      <div class="card-header">
+        <span id="progressTitle" class="card-title">Batch Progress</span>
+        <span id="progressPct" class="pill pill-orange">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <div class="progress-meta">
+        <span id="progressStatusText">Preparing batch...</span>
+        <span id="progressRowCount">0 / 0</span>
+      </div>
+      <div id="statsGrid" class="stats-grid"></div>
+      <div id="savingsBanner" class="savings-banner hidden"></div>
+    </section>
+
+    <!-- Formula Quick Reference -->
+    <section class="card">
+      <details>
+        <summary>Sheet Formulas (6h CacheService memoized)</summary>
+        <div class="formula-box">=INBOXFOUND_FIND(A2, B2)</div>
+        <div class="formula-box">=INBOXFOUND_VERIFY(A2)</div>
+        <p class="helper-note">
+          Custom functions cache results for 6 hours to avoid redundant recalculation charges. Use the Bulk Sidebar above for lists of 20+ rows.
+        </p>
+      </details>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const ui = {
+        globalAlert: document.getElementById("globalAlert"),
+        refreshBalanceBtn: document.getElementById("refreshBalanceBtn"),
+        balanceDivider: document.getElementById("balanceDivider"),
+        toggleKeyBtn: document.getElementById("toggleKeyBtn"),
+        balanceView: document.getElementById("balanceView"),
+        balanceAmount: document.getElementById("balanceAmount"),
+        keyMaskLabel: document.getElementById("keyMaskLabel"),
+        estFinds: document.getElementById("estFinds"),
+        estVerifies: document.getElementById("estVerifies"),
+        findRateSub: document.getElementById("findRateSub"),
+        verifyRateSub: document.getElementById("verifyRateSub"),
+        scopePills: document.getElementById("scopePills"),
+        apiKeyForm: document.getElementById("apiKeyForm"),
+        apiKeyInput: document.getElementById("apiKeyInput"),
+        saveKeyBtn: document.getElementById("saveKeyBtn"),
+        clearKeyBtn: document.getElementById("clearKeyBtn"),
+        tabFindBtn: document.getElementById("tabFindBtn"),
+        tabVerifyBtn: document.getElementById("tabVerifyBtn"),
+        findPanel: document.getElementById("findPanel"),
+        verifyPanel: document.getElementById("verifyPanel"),
+        activeSheetName: document.getElementById("activeSheetName"),
+        activeSheetRows: document.getElementById("activeSheetRows"),
+        refreshHeadersBtn: document.getElementById("refreshHeadersBtn"),
+        nameModeFullBtn: document.getElementById("nameModeFullBtn"),
+        nameModeSplitBtn: document.getElementById("nameModeSplitBtn"),
+        fullNameField: document.getElementById("fullNameField"),
+        splitNameFields: document.getElementById("splitNameFields"),
+        findNameCol: document.getElementById("findNameCol"),
+        findFirstCol: document.getElementById("findFirstCol"),
+        findLastCol: document.getElementById("findLastCol"),
+        findDomainCol: document.getElementById("findDomainCol"),
+        findSkipExisting: document.getElementById("findSkipExisting"),
+        runFindBtn: document.getElementById("runFindBtn"),
+        stopFindBtn: document.getElementById("stopFindBtn"),
+        verifyEmailCol: document.getElementById("verifyEmailCol"),
+        rescueToggle: document.getElementById("rescueToggle"),
+        upstreamStatusField: document.getElementById("upstreamStatusField"),
+        verifyStatusCol: document.getElementById("verifyStatusCol"),
+        verifySkipExisting: document.getElementById("verifySkipExisting"),
+        runVerifyBtn: document.getElementById("runVerifyBtn"),
+        stopVerifyBtn: document.getElementById("stopVerifyBtn"),
+        progressCard: document.getElementById("progressCard"),
+        progressTitle: document.getElementById("progressTitle"),
+        progressPct: document.getElementById("progressPct"),
+        progressFill: document.getElementById("progressFill"),
+        progressStatusText: document.getElementById("progressStatusText"),
+        progressRowCount: document.getElementById("progressRowCount"),
+        statsGrid: document.getElementById("statsGrid"),
+        savingsBanner: document.getElementById("savingsBanner"),
+      };
+
+      const appState = {
+        configured: false,
+        activeTab: "find",
+        nameMode: "full",
+        running: false,
+        stopRequested: false,
+        headers: [],
+      };
+
+      function showAlert(kind, message) {
+        if (!message) {
+          ui.globalAlert.classList.add("hidden");
+          ui.globalAlert.textContent = "";
+          return;
+        }
+        ui.globalAlert.className = "alert alert-" + kind;
+        ui.globalAlert.textContent = message;
+      }
+
+      function clearChildren(el) {
+        while (el.firstChild) {
+          el.removeChild(el.firstChild);
+        }
+      }
+
+      function setRunning(isRunning) {
+        appState.running = isRunning;
+        ui.runFindBtn.disabled = isRunning;
+        ui.runVerifyBtn.disabled = isRunning;
+        ui.saveKeyBtn.disabled = isRunning;
+        ui.refreshHeadersBtn.disabled = isRunning;
+        ui.stopFindBtn.classList.toggle("hidden", !isRunning || appState.activeTab !== "find");
+        ui.stopVerifyBtn.classList.toggle("hidden", !isRunning || appState.activeTab !== "verify");
+      }
+
+      function renderAccount(summary) {
+        appState.configured = Boolean(summary && summary.configured && summary.account);
+        if (!appState.configured) {
+          ui.balanceView.classList.add("hidden");
+          ui.refreshBalanceBtn.classList.add("hidden");
+          ui.balanceDivider.classList.add("hidden");
+          ui.clearKeyBtn.classList.add("hidden");
+          ui.apiKeyForm.classList.remove("hidden");
+          ui.toggleKeyBtn.textContent = "API Key";
+          return;
+        }
+
+        const acct = summary.account;
+        ui.balanceView.classList.remove("hidden");
+        ui.refreshBalanceBtn.classList.remove("hidden");
+        ui.balanceDivider.classList.remove("hidden");
+        ui.clearKeyBtn.classList.remove("hidden");
+        ui.apiKeyForm.classList.add("hidden");
+        ui.toggleKeyBtn.textContent = "Change Key";
+
+        ui.balanceAmount.textContent = acct.availableFormatted || "$0.00";
+        ui.keyMaskLabel.textContent = summary.keyMask || "Connected";
+        ui.estFinds.textContent = Number(acct.estimates.finds || 0).toLocaleString();
+        ui.estVerifies.textContent = Number(acct.estimates.verifies || 0).toLocaleString();
+        ui.findRateSub.textContent = (acct.findRateLabel || "") + "/hit · $0 miss";
+        ui.verifyRateSub.textContent = (acct.verifyRateLabel || "") + "/verdict · $0 catch-all";
+
+        clearChildren(ui.scopePills);
+        const scopes = Array.isArray(acct.scopes) ? acct.scopes : [];
+        for (let i = 0; i < scopes.length; i++) {
+          const span = document.createElement("span");
+          span.className = "pill pill-green";
+          span.textContent = "scope: " + scopes[i];
+          ui.scopePills.appendChild(span);
+        }
+        if (acct.reservedMicros > 0) {
+          const resPill = document.createElement("span");
+          resPill.className = "pill";
+          resPill.textContent = "Reserved: " + acct.reservedFormatted;
+          ui.scopePills.appendChild(resPill);
+        }
+      }
+
+      function populateSelect(selectEl, headers, selectedIndex, placeholder) {
+        clearChildren(selectEl);
+        const defaultOpt = document.createElement("option");
+        defaultOpt.value = "";
+        defaultOpt.textContent = placeholder;
+        selectEl.appendChild(defaultOpt);
+
+        for (let i = 0; i < headers.length; i++) {
+          const h = headers[i];
+          const opt = document.createElement("option");
+          opt.value = String(h.index);
+          opt.textContent = h.letter + ": " + h.label;
+          if (selectedIndex && h.index === selectedIndex) {
+            opt.selected = true;
+          }
+          selectEl.appendChild(opt);
+        }
+      }
+
+      function renderHeaders(info) {
+        appState.headers = info.headers || [];
+        ui.activeSheetName.textContent = info.sheetName || "Active Sheet";
+        ui.activeSheetRows.textContent = "(" + (info.rowCount || 0) + " rows)";
+
+        const s = info.suggested || {};
+        populateSelect(ui.findNameCol, appState.headers, s.nameCol, "-- Select Full Name --");
+        populateSelect(ui.findFirstCol, appState.headers, s.firstNameCol, "-- Select First Name --");
+        populateSelect(ui.findLastCol, appState.headers, s.lastNameCol, "-- Select Last Name --");
+        populateSelect(ui.findDomainCol, appState.headers, s.domainCol, "-- Select Domain / URL --");
+        populateSelect(ui.verifyEmailCol, appState.headers, s.emailCol, "-- Select Email --");
+        populateSelect(ui.verifyStatusCol, appState.headers, s.statusCol, "-- Select Upstream Status --");
+
+        if (!s.nameCol && s.firstNameCol && s.lastNameCol) {
+          setNameMode("split");
+        }
+      }
+
+      function setNameMode(mode) {
+        appState.nameMode = mode === "split" ? "split" : "full";
+        ui.nameModeFullBtn.classList.toggle("active", appState.nameMode === "full");
+        ui.nameModeSplitBtn.classList.toggle("active", appState.nameMode === "split");
+        ui.fullNameField.classList.toggle("hidden", appState.nameMode !== "full");
+        ui.splitNameFields.classList.toggle("hidden", appState.nameMode !== "split");
+      }
+
+      function setActiveTab(tab) {
+        if (appState.running) return;
+        appState.activeTab = tab === "verify" ? "verify" : "find";
+        const isFind = appState.activeTab === "find";
+        ui.tabFindBtn.classList.toggle("active", isFind);
+        ui.tabVerifyBtn.classList.toggle("active", !isFind);
+        ui.tabFindBtn.setAttribute("aria-selected", String(isFind));
+        ui.tabVerifyBtn.setAttribute("aria-selected", String(!isFind));
+        ui.findPanel.classList.toggle("hidden", !isFind);
+        ui.verifyPanel.classList.toggle("hidden", isFind);
+      }
+
+      function updateVerifyButtonLabel() {
+        ui.runVerifyBtn.textContent = ui.rescueToggle.checked
+          ? "Run Catch-All Rescue"
+          : "Run Bulk Verify";
+      }
+
+      function appendStatBox(label, value, sub) {
+        const box = document.createElement("div");
+        box.className = "mini-stat";
+
+        const l = document.createElement("div");
+        l.className = "mini-stat-label";
+        l.textContent = label;
+
+        const v = document.createElement("div");
+        v.className = "mini-stat-val";
+        v.textContent = value;
+
+        box.appendChild(l);
+        box.appendChild(v);
+
+        if (sub) {
+          const s = document.createElement("div");
+          s.className = "mini-stat-sub";
+          s.textContent = sub;
+          box.appendChild(s);
+        }
+        ui.statsGrid.appendChild(box);
+      }
+
+      function renderProgress(operation, result, doneLabel) {
+        const stats = result.stats || {};
+        const total = Number(stats.totalRows || 0);
+        const processed = Number(stats.processedRows || 0);
+        const pct = total > 0 ? Math.min(100, Math.round((processed / total) * 100)) : 100;
+
+        ui.progressCard.classList.remove("hidden");
+        ui.progressTitle.textContent =
+          operation === "find"
+            ? "Bulk Find Progress"
+            : stats.catchAllRescueMode
+              ? "Catch-All Rescue Progress"
+              : "Bulk Verify Progress";
+        ui.progressPct.textContent = pct + "%";
+        ui.progressFill.style.width = pct + "%";
+        ui.progressRowCount.textContent = processed + " / " + total + " rows";
+
+        if (result.done) {
+          ui.progressStatusText.textContent = doneLabel || "Complete — results written to sheet.";
+        } else {
+          const parts = [];
+          if (result.pendingCount > 0) parts.push(result.pendingCount + " verifying");
+          if (result.queuedCount > 0) parts.push(result.queuedCount + " queued");
+          ui.progressStatusText.textContent =
+            parts.length > 0 ? "Processing (" + parts.join(", ") + ")..." : "Writing results...";
+        }
+
+        clearChildren(ui.statsGrid);
+        if (operation === "find") {
+          const misses =
+            Number(stats.notFound || 0) +
+            Number(stats.unknown || 0) +
+            Number(stats.incomplete || 0);
+          const skipped =
+            Number(stats.skippedExisting || 0) +
+            Number(stats.skippedInvalid || 0) +
+            Number(stats.deduplicatedRows || 0);
+          appendStatBox("Verified Hits", String(stats.found || 0), "Written to sheet");
+          appendStatBox("Misses / Unknown", String(misses), "$0.00 charged");
+          appendStatBox("Skipped / Deduped", String(skipped), "$0.00 charged");
+          appendStatBox("Total Spent", stats.chargedFormatted || "$0.00", "Exact ledger charge");
+        } else {
+          const freeVerdicts =
+            Number(stats.catchAll || 0) +
+            Number(stats.unknown || 0) +
+            Number(stats.incomplete || 0);
+          const skipped =
+            Number(stats.skippedRescue || 0) +
+            Number(stats.skippedExisting || 0) +
+            Number(stats.skippedInvalid || 0) +
+            Number(stats.deduplicatedRows || 0);
+          appendStatBox("Valid / Invalid", (stats.valid || 0) + " / " + (stats.invalid || 0), "Definite verdicts");
+          appendStatBox("Catch-All / Unknown", String(freeVerdicts), "$0.00 charged");
+          appendStatBox(
+            stats.catchAllRescueMode ? "Skipped (Rescue)" : "Skipped / Deduped",
+            String(skipped),
+            stats.catchAllRescueMode
+              ? (stats.skippedRescue || 0) + " already decided ($0)"
+              : "$0.00 charged",
+          );
+          appendStatBox("Total Spent", stats.chargedFormatted || "$0.00", "Exact ledger charge");
+        }
+
+        const freeRows = Number(stats.freeRows || 0);
+        if (freeRows > 0) {
+          ui.savingsBanner.classList.remove("hidden");
+          const details = [];
+          if (operation === "verify" && stats.skippedRescue > 0) {
+            details.push(stats.skippedRescue + " already-decided skipped");
+          }
+          if (stats.deduplicatedRows > 0) {
+            details.push(stats.deduplicatedRows + " duplicates fanned out");
+          }
+          if (operation === "find" && stats.notFound + stats.unknown > 0) {
+            details.push((stats.notFound + stats.unknown) + " misses/unknown");
+          }
+          if (operation === "verify" && stats.catchAll + stats.unknown > 0) {
+            details.push((stats.catchAll + stats.unknown) + " catch-all/unknown");
+          }
+          ui.savingsBanner.textContent =
+            "$0.00 charged on " +
+            freeRows +
+            " row" +
+            (freeRows === 1 ? "" : "s") +
+            (details.length ? " (" + details.join(", ") + ")." : ".");
+        } else {
+          ui.savingsBanner.classList.add("hidden");
+        }
+
+        if (stats.stoppedReason && stats.stoppedMessage) {
+          showAlert("warn", stats.stoppedMessage);
+        }
+      }
+
+      function loadAccount() {
+        ui.refreshBalanceBtn.disabled = true;
+        google.script.run
+          .withSuccessHandler(function (summary) {
+            ui.refreshBalanceBtn.disabled = false;
+            renderAccount(summary);
+          })
+          .withFailureHandler(function (err) {
+            ui.refreshBalanceBtn.disabled = false;
+            showAlert("error", err && err.message ? err.message : String(err));
+          })
+          .getAccountSummary();
+      }
+
+      function loadHeaders() {
+        ui.refreshHeadersBtn.disabled = true;
+        google.script.run
+          .withSuccessHandler(function (info) {
+            ui.refreshHeadersBtn.disabled = false;
+            renderHeaders(info);
+          })
+          .withFailureHandler(function (err) {
+            ui.refreshHeadersBtn.disabled = false;
+            showAlert("error", err && err.message ? err.message : String(err));
+          })
+          .getActiveSheetHeaders();
+      }
+
+      function runBatchLoop(operation, initialOptions) {
+        if (!appState.configured) {
+          showAlert("error", "Save your InboxFound API key first.");
+          ui.apiKeyForm.classList.remove("hidden");
+          return;
+        }
+        showAlert("", "");
+        appState.stopRequested = false;
+        setRunning(true);
+
+        ui.progressCard.classList.remove("hidden");
+        ui.progressPct.textContent = "0%";
+        ui.progressFill.style.width = "4%";
+        ui.progressStatusText.textContent = "Scanning sheet and submitting batch...";
+        ui.progressRowCount.textContent = "";
+        clearChildren(ui.statsGrid);
+        ui.savingsBanner.classList.add("hidden");
+
+        function step(opts) {
+          const runner = google.script.run
+            .withSuccessHandler(function (res) {
+              if (appState.stopRequested && !res.done) {
+                renderProgress(
+                  operation,
+                  Object.assign({}, res, { done: true }),
+                  "Stopped by user — completed rows are saved in your sheet.",
+                );
+                setRunning(false);
+                loadAccount();
+                return;
+              }
+              renderProgress(operation, res);
+              if (res.done) {
+                setRunning(false);
+                loadAccount();
+                if (!res.stats.stoppedReason) {
+                  if (
+                    operation === "verify" &&
+                    res.stats.catchAllRescueMode &&
+                    res.stats.uniqueJobs === 0 &&
+                    res.stats.totalRows > 0
+                  ) {
+                    showAlert(
+                      "warn",
+                      "All " +
+                        res.stats.skippedRescue +
+                        " rows were skipped at $0.00 because none matched catch-all/risky/unknown statuses.",
+                    );
+                  } else {
+                    showAlert("success", "Batch complete. All settled rows written to your sheet.");
+                  }
+                }
+                return;
+              }
+              step(Object.assign({}, initialOptions, { state: res.state }));
+            })
+            .withFailureHandler(function (err) {
+              setRunning(false);
+              showAlert("error", err && err.message ? err.message : String(err));
+            });
+
+          if (operation === "find") {
+            runner.runBulkFind(opts);
+          } else {
+            runner.runBulkVerify(opts);
+          }
+        }
+
+        step(initialOptions);
+      }
+
+      // Wire UI events
+      ui.toggleKeyBtn.addEventListener("click", function () {
+        ui.apiKeyForm.classList.toggle("hidden");
+      });
+
+      ui.refreshBalanceBtn.addEventListener("click", function () {
+        showAlert("", "");
+        loadAccount();
+      });
+
+      ui.refreshHeadersBtn.addEventListener("click", function () {
+        showAlert("", "");
+        loadHeaders();
+      });
+
+      ui.saveKeyBtn.addEventListener("click", function () {
+        const val = ui.apiKeyInput.value.trim();
+        if (!val) {
+          showAlert("error", "Paste your InboxFound API key (starts with ak_).");
+          return;
+        }
+        showAlert("", "");
+        ui.saveKeyBtn.disabled = true;
+        ui.saveKeyBtn.textContent = "Verifying...";
+        google.script.run
+          .withSuccessHandler(function (res) {
+            ui.saveKeyBtn.disabled = false;
+            ui.saveKeyBtn.textContent = "Verify & Save Key";
+            ui.apiKeyInput.value = "";
+            renderAccount(res);
+            showAlert("success", "InboxFound API key verified and saved.");
+          })
+          .withFailureHandler(function (err) {
+            ui.saveKeyBtn.disabled = false;
+            ui.saveKeyBtn.textContent = "Verify & Save Key";
+            showAlert("error", err && err.message ? err.message : String(err));
+          })
+          .saveApiKey(val);
+      });
+
+      ui.clearKeyBtn.addEventListener("click", function () {
+        showAlert("", "");
+        ui.clearKeyBtn.disabled = true;
+        google.script.run
+          .withSuccessHandler(function (res) {
+            ui.clearKeyBtn.disabled = false;
+            renderAccount(res);
+            showAlert("success", "Saved API key cleared.");
+          })
+          .withFailureHandler(function (err) {
+            ui.clearKeyBtn.disabled = false;
+            showAlert("error", err && err.message ? err.message : String(err));
+          })
+          .saveApiKey("");
+      });
+
+      ui.tabFindBtn.addEventListener("click", function () {
+        setActiveTab("find");
+      });
+
+      ui.tabVerifyBtn.addEventListener("click", function () {
+        setActiveTab("verify");
+      });
+
+      ui.nameModeFullBtn.addEventListener("click", function () {
+        setNameMode("full");
+      });
+
+      ui.nameModeSplitBtn.addEventListener("click", function () {
+        setNameMode("split");
+      });
+
+      ui.rescueToggle.addEventListener("change", function () {
+        ui.upstreamStatusField.classList.toggle("hidden", !ui.rescueToggle.checked);
+        updateVerifyButtonLabel();
+      });
+
+      ui.runFindBtn.addEventListener("click", function () {
+        const domainCol = Number(ui.findDomainCol.value);
+        if (!domainCol) {
+          showAlert("error", "Select a Company Domain / Website column.");
+          return;
+        }
+        const opts = {
+          nameMode: appState.nameMode,
+          domainCol: domainCol,
+          skipExisting: ui.findSkipExisting.checked,
+          timeBudgetMs: 35000,
+        };
+        if (appState.nameMode === "split") {
+          const firstCol = Number(ui.findFirstCol.value);
+          const lastCol = Number(ui.findLastCol.value);
+          if (!firstCol || !lastCol) {
+            showAlert("error", "Select both First Name and Last Name columns.");
+            return;
+          }
+          opts.firstNameCol = firstCol;
+          opts.lastNameCol = lastCol;
+        } else {
+          const nameCol = Number(ui.findNameCol.value);
+          if (!nameCol) {
+            showAlert("error", "Select a Full Name column.");
+            return;
+          }
+          opts.nameCol = nameCol;
+        }
+        runBatchLoop("find", opts);
+      });
+
+      ui.runVerifyBtn.addEventListener("click", function () {
+        const emailCol = Number(ui.verifyEmailCol.value);
+        if (!emailCol) {
+          showAlert("error", "Select an Email column.");
+          return;
+        }
+        const rescue = ui.rescueToggle.checked;
+        const statusCol = Number(ui.verifyStatusCol.value);
+        if (rescue && !statusCol) {
+          showAlert("error", "Select an Upstream Status column for Catch-All Rescue Mode.");
+          return;
+        }
+        runBatchLoop("verify", {
+          emailCol: emailCol,
+          catchAllRescueMode: rescue,
+          upstreamStatusCol: rescue ? statusCol : null,
+          skipExisting: ui.verifySkipExisting.checked,
+          timeBudgetMs: 35000,
+        });
+      });
+
+      function requestStop() {
+        appState.stopRequested = true;
+        ui.progressStatusText.textContent = "Stopping after current poll cycle...";
+      }
+
+      ui.stopFindBtn.addEventListener("click", requestStop);
+      ui.stopVerifyBtn.addEventListener("click", requestStop);
+
+      // Initial hydration
+      loadAccount();
+      loadHeaders();
+    })();
+  </script>
+</body>
+</html>

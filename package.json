@@ -1,0 +1,22 @@
+{
+  "name": "inboxfound-google-sheets",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Official Google Sheets Add-on (Google Apps Script) for InboxFound B2B Email Finder & Catch-All Email Verifier.",
+  "scripts": {
+    "build:gas": "node scripts/build-gas.mjs",
+    "check:gas": "node scripts/build-gas.mjs --check",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
