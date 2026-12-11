@@ -360,7 +360,7 @@ describe("API extraction, formatting & sheet header detection", () => {
         execution_state: "running",
         result: null,
       }),
-    ).toEqual({ value: "", cacheable: false, status: "running" });
+    ).toEqual({ value: "pending", cacheable: false, status: "running" });
 
     expect(
       extractCustomVerifyValue({
@@ -381,7 +381,7 @@ describe("API extraction, formatting & sheet header detection", () => {
         execution_state: "queued",
         result: null,
       }),
-    ).toEqual({ value: "unknown", cacheable: false });
+    ).toEqual({ value: "pending", cacheable: false });
   });
 
   it("formats microdollars, cent rates, column letters, and suggests sheet columns", () => {

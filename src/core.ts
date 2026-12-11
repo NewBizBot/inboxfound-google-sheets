@@ -104,7 +104,7 @@ export interface CustomFindExtraction {
 }
 
 export interface CustomVerifyExtraction {
-  value: VerifyPublicStatus;
+  value: VerifyPublicStatus | "pending";
   cacheable: boolean;
 }
 
@@ -638,6 +638,9 @@ export function extractCustomFindValue(
   job: PublicJobLike | null | undefined,
 ): CustomFindExtraction {
   const execState = typeof job?.execution_state === "string" ? job.execution_state : "unknown";
+  if (execState === "queued" || execState === "running") {
+    return { value: "pending", cacheable: false, status: execState };
+  }
   if (execState !== "complete") {
     return { value: "", cacheable: false, status: execState };
   }
@@ -654,6 +657,9 @@ export function extractCustomVerifyValue(
   job: PublicJobLike | null | undefined,
 ): CustomVerifyExtraction {
   const execState = typeof job?.execution_state === "string" ? job.execution_state : "unknown";
+  if (execState === "queued" || execState === "running") {
+    return { value: "pending", cacheable: false };
+  }
   if (execState !== "complete") {
     return { value: "unknown", cacheable: false };
   }

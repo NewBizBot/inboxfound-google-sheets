@@ -489,6 +489,9 @@ function isTerminalExecutionState(state) {
 }
 function extractCustomFindValue(job) {
     const execState = typeof job?.execution_state === "string" ? job.execution_state : "unknown";
+    if (execState === "queued" || execState === "running") {
+        return { value: "pending", cacheable: false, status: execState };
+    }
     if (execState !== "complete") {
         return { value: "", cacheable: false, status: execState };
     }
@@ -502,6 +505,9 @@ function extractCustomFindValue(job) {
 }
 function extractCustomVerifyValue(job) {
     const execState = typeof job?.execution_state === "string" ? job.execution_state : "unknown";
+    if (execState === "queued" || execState === "running") {
+        return { value: "pending", cacheable: false };
+    }
     if (execState !== "complete") {
         return { value: "unknown", cacheable: false };
     }

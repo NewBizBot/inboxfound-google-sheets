@@ -764,7 +764,7 @@ describe("gas/Code.gs syntax, parity & Apps Script compatibility", () => {
       statusCol: 4,
     });
 
-    expect(env.api.INBOXFOUND_FIND("Jane Doe", "acme.io")).toBe("");
+    expect(env.api.INBOXFOUND_FIND("Jane Doe", "acme.io")).toBe("pending");
     expect(pollCalls).toBe(1);
     // Running/non-terminal state MUST NOT be cached as a final miss
     expect(env.cacheStore.size).toBe(0);
