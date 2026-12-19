@@ -8,7 +8,7 @@
   "scripts": {
     "build:gas": "node scripts/build-gas.mjs",
     "check:gas": "node scripts/build-gas.mjs --check",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "bun check --no-script --threads=2",
     "test": "vitest run",
     "test:watch": "vitest"
   },
