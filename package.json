@@ -9,7 +9,9 @@
     "build:gas": "node scripts/build-gas.mjs",
     "check:gas": "node scripts/build-gas.mjs --check",
     "typecheck": "bun check --no-script --threads=2",
-    "test": "vitest run",
+    "format": "bun fmt --no-script src tests",
+    "test:vitest": "vitest run",
+    "test": "bun test --isolate --max-concurrency=1 ./tests/",
     "test:watch": "vitest"
   },
   "devDependencies": {
